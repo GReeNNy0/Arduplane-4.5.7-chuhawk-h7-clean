@@ -200,6 +200,8 @@ AP_HW_HolybroCompass                 1088
 AP_HW_FOXEERH743_V1                  1089
 AP_HW_PixFlamingoL4R5_V1             1090
 
+AP_HW_Chyhawk_H7                     1174
+
 AP_HW_Sierra-TrueNav Pro             1091
 AP_HW_Sierra-TrueNav                 1092
 AP_HW_Sierra-TrueNorth               1093
