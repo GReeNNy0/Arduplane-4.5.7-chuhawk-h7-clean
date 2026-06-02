@@ -143,11 +143,23 @@ void ModeTakeoff::update()
 #endif
     }
 
-    if (plane.flight_stage == AP_FixedWing::FlightStage::TAKEOFF) {
+    /*if (plane.flight_stage == AP_FixedWing::FlightStage::TAKEOFF) {
         SRV_Channels::set_output_scaled(SRV_Channel::k_throttle, 100.0);
         plane.takeoff_calc_roll();
         plane.takeoff_calc_pitch();
-    } else {
+    }*/
+    if (plane.flight_stage == AP_FixedWing::FlightStage::TAKEOFF) {
+
+    // Газ берём со стика
+    SRV_Channels::set_output_scaled(
+        SRV_Channel::k_throttle,
+        plane.channel_throttle->get_control_in()
+    );
+
+    // Roll/Pitch — автоматические
+    plane.takeoff_calc_roll();
+    plane.takeoff_calc_pitch();
+        } else {
         plane.calc_nav_roll();
         plane.calc_nav_pitch();
         plane.calc_throttle();
